@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Submitted | HireFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Hire<span>Flow.</span></a>
+</nav>
+
+<main class="application-page">
+    <div class="form-container success-container">
+
+        <div class="success-icon">&#10003;</div>
+
+        <div class="eyebrow">APPLICATION COMPLETE</div>
+
+        <h1>You're all set!</h1>
+
+        <p>Your application has been successfully submitted.</p>
+
+        <div class="application-reference">
+            <p>Applied Position</p>
+            <h2>{{ application.job_title }}</h2>
+
+            <p>Application Reference ID</p>
+            <strong>{{ application.application_id }}</strong>
+
+            <p>Status: {{ application.status }}</p>
+        </div>
+
+        <p>Thank you for exploring HireFlow.</p>
+
+        <a href="/" class="btn">Return to Home &rarr;</a>
+
+    </div>
+</main>
+
+
+    <div style="text-align:center; padding:20px;">
+        <a href="/track" class="btn-outline">
+            Track Application &rarr;
+        </a>
+    </div>
+    
+</body>
+</html>

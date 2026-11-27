@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireFlow | Find Your Future</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Hire<span>Flow.</span></a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#jobs">Explore Jobs</a>
+        <a href="/analytics">Analytics</a>
+        <a href="#jobs" class="btn">Apply Now</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">THE FUTURE OF RECRUITMENT</div>
+        <h1>Find your future.<br><span>Apply smarter.</span></h1>
+        <p>Discover opportunities that match your skills.
+        Experience a simpler and smarter job application journey.</p>
+
+        <div class="hero-actions">
+            <a href="#jobs" class="btn">Explore Opportunities &rarr;</a>
+            <a href="/apply" class="btn-outline">Quick Apply</a>
+        </div>
+
+        <div class="hero-tags">
+            <span>Smart Applications</span>
+            <span>Seamless Experience</span>
+            <span>Career Growth</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="floating-card card-one">
+            <small>YOUR NEXT STEP</small>
+            <h3>Dream Career</h3>
+            <div class="progress"><i></i></div>
+            <p>Opportunity awaits</p>
+        </div>
+
+        <div class="floating-card card-two">
+            <div class="status-dot"></div>
+            <strong>Application Ready</strong>
+            <small>Start your journey today</small>
+        </div>
+    </div>
+</section>
+
+<section class="jobs-section" id="jobs">
+    <div class="section-heading">
+        <div class="eyebrow">EXPLORE OPPORTUNITIES</div>
+        <h2>Featured Jobs</h2>
+        <p>Explore sample roles in our recruitment demo.</p>
+    </div>
+
+    <div class="job-grid">
+
+        <article class="job-card">
+            <div class="job-icon">DEV</div>
+            <span class="job-tag">Full-time</span>
+            <h3>Software Developer</h3>
+            <p>Build scalable applications and innovative software solutions.</p>
+            <div class="skills">
+                <span>Python</span><span>Java</span><span>SQL</span>
+            </div>
+            <div class="job-bottom">
+                <small>Hyderabad</small>
+                <a href="/apply?job=DEV-001" class="btn">Apply Now</a>
+            </div>
+        </article>
+
+        <article class="job-card">
+            <div class="job-icon">QA</div>
+            <span class="job-tag">Full-time</span>
+            <h3>Software Test Engineer</h3>
+            <p>Deliver reliable software through manual and automated testing.</p>
+            <div class="skills">
+                <span>Manual Testing</span><span>API</span><span>Automation</span>
+            </div>
+            <div class="job-bottom">
+                <small>Remote</small>
+                <a href="/apply?job=QA-002" class="btn">Apply Now</a>
+            </div>
+        </article>
+
+        <article class="job-card">
+            <div class="job-icon">UI</div>
+            <span class="job-tag">Internship</span>
+            <h3>Frontend Developer</h3>
+            <p>Create responsive and engaging digital experiences.</p>
+            <div class="skills">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+            <div class="job-bottom">
+                <small>Bangalore</small>
+                <a href="/apply?job=FE-003" class="btn">Apply Now</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Your next chapter starts here.</h2>
+    <p>Take the first step towards your future.</p>
+    <a href="/apply" class="btn">Start Application &rarr;</a>
+</section>
+
+<footer>
+    <strong>HireFlow.</strong>
+    <p>Smart Recruitment | A/B Experimentation Demo</p>
+    <small>2026 HireFlow. Demonstration project.</small>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <div style="text-align:center; padding:20px;">
+        <a href="/track" class="btn-outline">
+            Track Application &rarr;
+        </a>
+    </div>
+    
+</body>
+</html>

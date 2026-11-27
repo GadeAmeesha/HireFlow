@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | HireFlow</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Hire<span>Flow.</span></a>
+    <a href="/" class="btn-outline">Back to Home</a>
+</nav>
+
+<main class="application-page">
+    <div class="form-container error-container">
+
+        <div class="error-icon">!</div>
+
+        <div class="eyebrow error-label">
+            ERROR {{ code }}
+        </div>
+
+        <h1>{{ title }}</h1>
+
+        <p>{{ message }}</p>
+
+        <div class="error-actions">
+            {% if code == 400 %}
+            <button class="btn"
+                    onclick="history.back()">
+                Correct Application
+            </button>
+            {% endif %}
+
+            <a href="/#jobs" class="btn">
+                Explore Other Jobs &rarr;
+            </a>
+
+            <a href="/" class="btn-outline">
+                Return to Home
+            </a>
+        </div>
+
+        <p class="privacy-note">
+            HireFlow | Smart Recruitment Experience
+        </p>
+
+    </div>
+</main>
+
+</body>
+</html>

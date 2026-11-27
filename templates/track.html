@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Track Application | HireFlow</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Hire<span>Flow.</span></a>
+    <a href="/" class="btn-outline">Back to Home</a>
+</nav>
+
+<main class="tracking-page">
+
+    <section class="tracking-card">
+
+        <div class="eyebrow">
+            APPLICATION TRACKING
+        </div>
+
+        <h1>Track your application.</h1>
+
+        <p class="tracking-description">
+            Check the current status of your job application.
+        </p>
+
+        <form action="{{ url_for('track_application') }}"
+              method="POST">
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+    
+
+            <div class="tracking-field">
+                <label for="application_id">
+                    Application Reference ID
+                </label>
+
+                <input type="text"
+                       id="application_id"
+                       name="application_id"
+                       placeholder="HF-..."
+                       maxlength="35"
+                       required>
+            </div>
+
+            <div class="tracking-field">
+                <label for="email">
+                    Registered Email Address
+                </label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your registered email"
+                       maxlength="254"
+                       required>
+            </div>
+
+            <button type="submit" class="btn tracking-button">
+                Track Application &rarr;
+            </button>
+
+        </form>
+
+        {% if error %}
+        <div class="tracking-error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if result %}
+
+        <div class="tracking-result">
+
+            <div class="eyebrow">APPLICATION DETAILS</div>
+
+            <h2>{{ result.job_title }}</h2>
+
+            <div class="tracking-detail">
+                <span>Reference ID</span>
+                <strong>{{ result.application_id }}</strong>
+            </div>
+
+            <div class="tracking-detail">
+                <span>Submitted Date</span>
+                <strong>{{ result.submitted_at }}</strong>
+            </div>
+
+            <div class="tracking-detail">
+                <span>Current Status</span>
+                <strong class="tracking-status">
+                    {{ result.status }}
+                </strong>
+            </div>
+
+            <div class="tracking-timeline">
+                <div class="tracking-stage completed">
+                    Application Submitted
+                </div>
+
+                <div class="tracking-stage
+                    {% if result.status == 'Under Review' %}
+                    completed{% endif %}">
+                    Under Review
+                </div>
+
+                <div class="tracking-stage
+                    {% if result.status == 'Interview' %}
+                    completed{% endif %}">
+                    Interview
+                </div>
+
+                <div class="tracking-stage
+                    {% if result.status in ['Selected', 'Rejected'] %}
+                    completed{% endif %}">
+                    Final Decision
+                </div>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <p class="privacy-note">
+            Your application information is kept private.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

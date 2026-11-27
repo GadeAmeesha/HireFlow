@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply | HireFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Hire<span>Flow.</span></a>
+    <a href="/" class="btn-outline">Back to Home</a>
+</nav>
+
+<main class="application-page">
+
+    <div class="form-container">
+
+        <div class="eyebrow">CAREER APPLICATION</div>
+        <h1>{{ job_title }}</h1>
+        <div class="eyebrow">JOB ID: {{ job_id }}</div>
+        <p>Complete your details to submit your application.</p>
+
+        <form action="/submit" method="POST" id="applicationForm">
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+    
+            <input type="hidden" name="job_id" value="{{ job_id }}">
+
+            <div class="form-group">
+                <label for="full_name">Full Name *</label>
+                <input type="text" id="full_name"
+                       name="full_name"
+                       placeholder="Enter your full name"
+                       maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email"
+                       name="email"
+                       placeholder="you@example.com"
+                       maxlength="254" required>
+            </div>
+
+            {% if variant == "control" %}
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone"
+                       name="phone"
+                       placeholder="Enter mobile number"
+                       pattern="[0-9]{10}"
+                       maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="qualification">Qualification *</label>
+                <select id="qualification" name="qualification" required>
+                    <option value="">Select qualification</option>
+                    <option>B.Tech</option>
+                    <option>B.E.</option>
+                    <option>B.Sc</option>
+                    <option>BCA</option>
+                    <option>MCA</option>
+                    <option>M.Tech</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Experience *</label>
+                <select id="experience" name="experience" required>
+                    <option value="">Select experience</option>
+                    <option>Fresher</option>
+                    <option>0-1 Year</option>
+                    <option>1-3 Years</option>
+                    <option>3+ Years</option>
+                </select>
+            </div>
+
+            {% endif %}
+
+            <div class="form-group">
+                <label for="skills">Technical Skills *</label>
+                <textarea id="skills" name="skills"
+                          placeholder="Python, Java, SQL..."
+                          maxlength="1000" required></textarea>
+            </div>
+
+            <button type="submit" class="btn submit-btn">
+                Submit Application &rarr;
+            </button>
+
+            <p class="privacy-note">
+                This is a demonstration application.
+                Please use fictional test details.
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    <strong>HireFlow.</strong>
+    <p>Build your future with confidence.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

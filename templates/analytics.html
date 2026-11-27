@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment Analytics | HireFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Hire<span>Flow.</span></a>
+    <a href="/" class="btn-outline">Back to Home</a>
+</nav>
+
+<main class="analytics-page">
+
+    <div class="eyebrow">EXPERIMENT INTELLIGENCE</div>
+    <h1>A/B Experiment Dashboard</h1>
+    <p class="analytics-description">
+        HireFlow Application Form Optimization
+    </p>
+
+    <div class="experiment-info">
+        <span class="live-dot"></span>
+        Local Experiment Monitoring
+        <a href="/analytics" class="btn-outline">Refresh Data</a>
+    </div>
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <small>Unique Form Visitors</small>
+            <h2>{{ total_visitors }}</h2>
+        </div>
+
+        <div class="metric-card">
+            <small>Unique Conversions</small>
+            <h2>{{ total_submissions }}</h2>
+        </div>
+
+        <div class="metric-card">
+            <small>Completion Rate</small>
+            <h2>
+                {{ overall_rate ~ '%' if overall_rate is not none else 'N/A' }}
+            </h2>
+        </div>
+
+        <div class="metric-card">
+            <small>Relative Conversion Uplift</small>
+            <h2>
+                {{ uplift ~ '%' if uplift is not none else 'N/A' }}
+            </h2>
+        </div>
+
+    </div>
+
+    <section class="analytics-panel">
+
+        <h2>Variant Performance</h2>
+        <p>Configured traffic allocation: 50% / 50%</p>
+
+        {% for name, data in stats.items() %}
+
+        <div class="variant-row">
+
+            <div class="variant-heading">
+                <strong>
+                    {{ 'Control - 6 Fields' if name == 'control'
+                       else 'Short Form - 3 Fields' }}
+                </strong>
+
+                <strong>
+                    {{ data.rate ~ '%' if data.rate is not none else 'N/A' }}
+                </strong>
+            </div>
+
+            <div class="analytics-bar">
+                <div class="bar-fill {{ name }}"
+                     style="width: {{ data.rate or 0 }}%">
+                </div>
+            </div>
+
+            <div class="variant-details">
+                <span>{{ data.visitors }} visitors</span>
+                <span>{{ data.submissions }} conversions</span>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="analytics-panel">
+
+        <div class="eyebrow">EXPERIMENT HYPOTHESIS</div>
+
+        <h2>Can fewer fields improve conversions?</h2>
+
+        <p>
+            Reducing the application form from six fields
+            to three fields is expected to increase
+            completion rates by at least 15% relative
+            to the control.
+        </p>
+
+        <div class="analytics-notice">
+            Results are descriptive, not proof of statistical
+            significance. Historical submissions without
+            recorded exposures are excluded.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>HireFlow.</strong>
+    <p>Powered by Flask, SQLite and Flagsmith variant assignment.</p>
+</footer>
+
+</body>
+</html>
