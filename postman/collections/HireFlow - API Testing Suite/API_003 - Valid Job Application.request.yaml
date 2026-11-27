@@ -1,0 +1,123 @@
+$kind: http-request
+description: "API_003 - Valid Job Application Page\r
+
+  \r
+
+  Verify valid job selection, response time, HTML format,\r
+
+  job title, CSRF token and application form availability.\r
+
+  \r
+
+  Test execution: 6/6 Passed"
+url: http://127.0.0.1:5000/apply?job=DEV-001
+method: GET
+queryParams:
+  job: DEV-001
+scripts:
+  - type: afterResponse
+    code: "const html = pm.response.text();\r
+
+      \r
+
+      // Test 1: Status code\r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      // Test 2: Response time\r
+
+      pm.test(\"Response time is below 2000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(2000);\r
+
+      });\r
+
+      \r
+
+      // Test 3: Content type\r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      // Test 4: Job title validation\r
+
+      pm.test(\"Correct job title is displayed\", function () {\r
+
+      \    pm.expect(html).to.include(\"Software Developer\");\r
+
+      });\r
+
+      \r
+
+      // Test 5: CSRF token availability\r
+
+      pm.test(\"CSRF token is available\", function () {\r
+
+      \    pm.expect(html)\r
+
+      \        .to.match(/name=\"csrf_token\"\\s+value=\"[^\"]+\"/);\r
+
+      });\r
+
+      \r
+
+      // Test 6: Application form availability\r
+
+      pm.test(\"Application form is available\", function () {\r
+
+      \    pm.expect(html).to.include(\"<form\");\r
+
+      });\r
+
+      \r
+
+      // Extract CSRF token\r
+
+      const csrfMatch = html.match(\r
+
+      \    /name=\"csrf_token\"\\s+value=\"([^\"]+)\"/\r
+
+      );\r
+
+      \r
+
+      // Store CSRF token in collection variable\r
+
+      if (csrfMatch && pm.response.code === 200) {\r
+
+      \    pm.collectionVariables.set(\"csrf_token\", csrfMatch[1]);\r
+
+      } else {\r
+
+      \    pm.collectionVariables.unset(\"csrf_token\");\r
+
+      }\r
+
+      \r
+
+      // Test 7: CSRF token extraction and storage\r
+
+      pm.test(\"CSRF token extracted successfully\", function () {\r
+
+      \    pm.expect(csrfMatch).to.not.be.null;\r
+
+      \    pm.expect(pm.collectionVariables.get(\"csrf_token\"))\r
+
+      \        .to.equal(csrfMatch[1]);\r
+
+      });"
+    language: text/javascript
+order: 3000

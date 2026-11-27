@@ -1,0 +1,63 @@
+$kind: http-request
+description: "API_004 - Invalid Job Testing\r
+
+  \r
+
+  Verify invalid job ID rejection, HTTP 404 status,\r
+
+  response time and appropriate error messages.\r
+
+  \r
+
+  Test execution: 5/5 Passed"
+url: http://127.0.0.1:5000/apply?job=INVALID-999
+method: GET
+queryParams:
+  job: INVALID-999
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 404\", function () {\r
+
+      \    pm.response.to.have.status(404);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Correct error message is displayed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .to.include(\"Job not found\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Unavailable job message is displayed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .to.include(\"This job is unavailable.\");\r
+
+      });"
+    language: text/javascript
+order: 4000

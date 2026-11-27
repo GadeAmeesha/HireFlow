@@ -1,0 +1,74 @@
+$kind: http-request
+description: "API_009 - CSRF Security Testing\r
+
+  \r
+
+  Verify missing CSRF token rejection, HTTP 400 status,\r
+
+  security error message and secure error handling.\r
+
+  \r
+
+  Test execution: 6/6 Passed\r
+
+  Response Time: 92 ms"
+url: http://127.0.0.1:5000/submit
+method: POST
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 400\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"CSRF security verification failed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .to.include(\"Security verification failed\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Unauthorized submission is rejected\", function () {\r
+
+      \    pm.expect(pm.response.code).not.to.be.within(200, 299);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Server traceback is not exposed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .not.to.include(\"Traceback (most recent call last)\");\r
+
+      });"
+    language: text/javascript
+order: 9000

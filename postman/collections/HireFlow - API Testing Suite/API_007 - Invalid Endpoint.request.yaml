@@ -1,0 +1,59 @@
+$kind: http-request
+description: "API_007 - Invalid Endpoint Testing\r
+
+  \r
+
+  Verify HTTP 404 status, response time, HTML error\r
+
+  page and absence of exposed server traceback.\r
+
+  \r
+
+  Test execution: 5/5 Passed"
+url: http://127.0.0.1:5000/invalid-page
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 404\", function () {\r
+
+      \    pm.response.to.have.status(404);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Error page contains HireFlow\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.include(\"HireFlow\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Server traceback is not exposed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .not.to.include(\"Traceback (most recent call last)\");\r
+
+      });"
+    language: text/javascript
+order: 7000

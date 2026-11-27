@@ -1,0 +1,59 @@
+$kind: http-request
+description: "API_008 - Unsupported HTTP Method Testing\r
+
+  \r
+
+  Verify HTTP 405 status, unsupported DELETE method\r
+
+  rejection, response time and secure error handling.\r
+
+  \r
+
+  Test execution: 5/5 Passed"
+url: http://127.0.0.1:5000/health
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 405\", function () {\r
+
+      \    pm.response.to.have.status(405);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Unsupported method is rejected\", function () {\r
+
+      \    pm.expect(pm.response.code).not.to.be.within(200, 299);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Server traceback is not exposed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .not.to.include(\"Traceback (most recent call last)\");\r
+
+      });"
+    language: text/javascript
+order: 8000

@@ -1,0 +1,63 @@
+$kind: http-request
+description: "API_005 - Analytics Dashboard Testing\r
+
+  \r
+
+  Verify HTTP status, response time, HTML content type\r
+
+  and analytics dashboard availability.\r
+
+  \r
+
+  Test execution: 5/5 Passed\r
+
+  HTTP Status: 200 OK\r
+
+  Response Time: 58 ms"
+url: http://127.0.0.1:5000/analytics
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Analytics page contains HireFlow\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.include(\"HireFlow\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Analytics response is not empty\", function () {\r
+
+      \    pm.expect(pm.response.text().trim().length)\r
+
+      \        .to.be.above(0);\r
+
+      });"
+    language: text/javascript
+order: 5000

@@ -1,0 +1,71 @@
+$kind: http-request
+description: "API_006 - Application Tracking Page\r
+
+  \r
+
+  Verify tracking page availability, HTTP status,\r
+
+  response time, HTML format, CSRF token and\r
+
+  Cache-Control security header.\r
+
+  \r
+
+  Test execution: 6/6 Passed"
+url: http://127.0.0.1:5000/track
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Tracking form is available\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.include(\"<form\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"CSRF token is available\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .to.match(/name=\"csrf_token\"\\s+value=\"[^\"]+\"/);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Sensitive response is not cached\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Cache-Control\"))\r
+
+      \        .to.include(\"no-store\");\r
+
+      });"
+    language: text/javascript
+order: 6000

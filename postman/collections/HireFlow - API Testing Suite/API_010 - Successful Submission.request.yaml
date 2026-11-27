@@ -1,0 +1,80 @@
+$kind: http-request
+description: "API_010 - Successful Application Submission\r
+
+  \r
+
+  Verify valid application submission using CSRF\r
+
+  protection, session cookies and candidate form data.\r
+
+  \r
+
+  Expected HTTP Status: 302 Found"
+url: http://127.0.0.1:5000/submit
+method: POST
+body:
+  type: urlencoded
+  content:
+    csrf_token: "{{csrf_token}}"
+    job_id: DEV-001
+    full_name: Postman Test Candidate
+    email: qa.{{$timestamp}}@example.com
+    phone: "9876543210"
+    qualification: B.Tech
+    experience: Fresher
+    skills: Python, SQL, Manual Testing
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 3000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(3000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Application submitted successfully\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .to.include(\"Application Submitted\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Success page contains HireFlow\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.include(\"HireFlow\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Server traceback is not exposed\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .not.to.include(\"Traceback (most recent call last)\");\r
+
+      });"
+    language: text/javascript
+order: 10000

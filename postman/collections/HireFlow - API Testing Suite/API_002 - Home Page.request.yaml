@@ -1,0 +1,53 @@
+$kind: http-request
+description: "API_002 - Home Page Testing\r
+
+  \r
+
+  Verify HTTP status code, response time, HTML content type and home page title.\r
+
+  \r
+
+  Test execution: 4/4 Passed\r
+
+  HTTP Status: 200 OK\r
+
+  Response Time: 103 ms"
+url: http://127.0.0.1:5000/
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 1000ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(1000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is HTML\", function () {\r
+
+      \    pm.expect(pm.response.headers.get(\"Content-Type\"))\r
+
+      \        .to.include(\"text/html\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Home page title is correct\", function () {\r
+
+      \    pm.expect(pm.response.text())\r
+
+      \        .to.include(\"<title>HireFlow | Find Your Future</title>\");\r
+
+      });"
+    language: text/javascript
+order: 2000
