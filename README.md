@@ -665,6 +665,6 @@ Watch the complete HireFlow hackathon demonstration, including:
 - Flagsmith A/B experimentation
 - Experiment analytics and testing evidence
 
-[Watch HireFlow Demo Video](https://drive.google.com/file/d/1xDbtWlqbW2Ka3GBqVYJ1WzzlvLFpL3Uw/view?usp=sharing)
+[Watch HireFlow Demo Video](https://www.loom.com/share/4e8b18c86fad4e8494eef274b29045d2)
 
 [Explore Live Application](https://hireflow-xnxy.onrender.com/)
