@@ -652,3 +652,19 @@ drawing conclusions about the experiment hypothesis.
 Developed, tested and deployed using Python, Flask and Flagsmith.
 
 </div>
+
+---
+
+## Demo Video
+
+Watch the complete HireFlow hackathon demonstration, including:
+
+- Live application walkthrough
+- Six-field and three-field form variations
+- Application submission and status tracking
+- Flagsmith A/B experimentation
+- Experiment analytics and testing evidence
+
+[Watch HireFlow Demo Video](https://drive.google.com/file/d/1xDbtWlqbW2Ka3GBqVYJ1WzzlvLFpL3Uw/view?usp=sharing)
+
+[Explore Live Application](https://hireflow-xnxy.onrender.com/)
