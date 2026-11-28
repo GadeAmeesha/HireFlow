@@ -42,3 +42,15 @@ backups/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated UI testing artifacts
+reports/
+test-results/
+playwright-report/
+
+# Local diagnostic scripts
+check_flagsmith.py
+test_variants.py
+
+# Local Postman globals
+postman/globals/

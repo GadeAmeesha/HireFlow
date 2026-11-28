@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Python Automated Testing
+  backend:
+    name: Backend Tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -24,19 +24,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-          cache: 'pip'
+          cache: pip
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+          python -m pip check
 
-      - name: Check dependency compatibility
-        run: python -m pip check
-
-      - name: Run automated tests
+      - name: Run backend tests
         run: |
-          python -m pytest tests/ -v \
+          python -m pytest tests/ --ignore=tests/ui -v \
             --cov=app \
             --cov-report=term-missing \
             --cov-report=html \
@@ -51,4 +49,82 @@ jobs:
           path: |
             htmlcov/
             coverage.xml
+          retention-days: 14
+
+  ui:
+    name: UI Tests - ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [control, short_form]
+
+    env:
+      HIREFLOW_TEST_VARIANT: ${{ matrix.variant }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Start isolated test server
+        run: |
+          mkdir -p reports/playwright
+          python run_test_server.py > reports/server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:5000/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat reports/server.log
+          exit 1
+
+      - name: Run control variant tests
+        if: matrix.variant == 'control'
+        run: |
+          python -m pytest \
+            tests/ui/test_smoke_ui.py \
+            tests/ui/test_functional_ui.py \
+            tests/ui/test_tracking_ui.py \
+            -v --browser chromium \
+            --html=reports/playwright/control_report.html \
+            --self-contained-html \
+            --screenshot=only-on-failure \
+            --tracing=retain-on-failure
+
+      - name: Run short-form variant tests
+        if: matrix.variant == 'short_form'
+        run: |
+          python -m pytest tests/ui/test_short_form_ui.py \
+            -v --browser chromium \
+            --html=reports/playwright/short_form_report.html \
+            --self-contained-html \
+            --screenshot=only-on-failure \
+            --tracing=retain-on-failure
+
+      - name: Upload UI testing reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hireflow-ui-${{ matrix.variant }}
+          path: |
+            reports/
+            test-results/
           retention-days: 14
