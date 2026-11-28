@@ -461,3 +461,194 @@ been established. Additional independent user traffic
 is required to evaluate the experiment hypothesis.
 
 ---
+
+## Live Deployment
+
+HireFlow is deployed on Render as a publicly accessible
+demonstration application.
+
+### Live Demo
+
+- **Application:** [Open HireFlow](https://hireflow-xnxy.onrender.com)
+- **Analytics:** [Experiment Dashboard](https://hireflow-xnxy.onrender.com/analytics)
+- **Application Tracking:** [Track Application](https://hireflow-xnxy.onrender.com/track)
+- **Health Check:** [Service Health](https://hireflow-xnxy.onrender.com/health)
+
+> This is a demonstration application. Please use fictional
+> candidate details instead of real personal information.
+
+### Deployment Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Hosting platform | Render |
+| Runtime | Python 3.13.7 |
+| Application server | Gunicorn |
+| Framework | Flask |
+| Region | Singapore |
+| Database | SQLite |
+| Deployment branch | main |
+| Hosting plan | Free |
+| Auto deployment | On Commit |
+| Health check | /health |
+| First deployment | November 28, 2026 |
+
+### Deployment Evidence
+
+![Render Deployment](docs/screenshots/deployment/render-deployment.png)
+
+### Live Application Homepage
+
+![Live Homepage](docs/screenshots/deployment/live-homepage.png)
+
+### Live A/B Form Variants
+
+| Control - 6 Fields | Short Form - 3 Fields |
+|:---:|:---:|
+| ![Live Control](docs/screenshots/deployment/live-control-form.png) | ![Live Short Form](docs/screenshots/deployment/live-short-form.png) |
+
+### Successful Live Submission
+
+![Live Submission](docs/screenshots/deployment/live-submission.png)
+
+### Live Application Tracking
+
+![Live Tracking](docs/screenshots/deployment/live-tracking.png)
+
+---
+
+## Live Experiment Monitoring
+
+HireFlow records application form exposures and successful
+submissions to calculate variant-level completion rates.
+
+### Live Analytics Dashboard
+
+![Live Analytics](docs/screenshots/deployment/live-analytics.png)
+
+### Variant Performance
+
+![Live Variant Performance](docs/screenshots/deployment/live-variant-performance.png)
+
+### Deployment Testing Observations
+
+| Metric | Control | Short Form |
+|---|---:|---:|
+| Form fields | 6 | 3 |
+| Unique visitors | 2 | 2 |
+| Unique conversions | 1 | 2 |
+| Completion rate | 50% | 100% |
+
+| Overall Metric | Observed Value |
+|---|---:|
+| Unique form visitors | 4 |
+| Unique conversions | 3 |
+| Overall completion rate | 75% |
+| Absolute improvement | 50 percentage points |
+| Observed relative uplift | 100% |
+| Reduction in form fields | 50% |
+
+### Relative Uplift Calculation
+
+Relative uplift = ((Short Form Rate - Control Rate) / Control Rate) x 100
+
+Observed relative uplift = ((100 - 50) / 50) x 100 = 100%
+
+These observations are based on a small demonstration
+testing sample. They are not statistically significant
+evidence of improved real-world conversion rates.
+
+---
+
+## Updated Flagsmith Experiment Results
+
+### Experiment Status and Configuration
+
+![Live Flagsmith Results](docs/screenshots/deployment/live-flagsmith-results.png)
+
+### Experiment Analysis
+
+![Live Flagsmith Analysis](docs/screenshots/deployment/live-flagsmith-analysis.png)
+
+### Conversion and Enrollment Graphs
+
+![Live Flagsmith Graphs](docs/screenshots/deployment/live-flagsmith-graphs.png)
+
+### Latest Flagsmith Observations
+
+| Metric | Control | Short Form |
+|---|---:|---:|
+| Configured allocation | 50% | 50% |
+| Exposures | 3 | 3 |
+| Conversions | 2 | 3 |
+| Occurrence rate | 66.7% | 100% |
+
+- Total enrolled identities: 6
+- Total observed conversions: 5
+- Experiment status: Running and collecting data
+- Winning variation: Not determined
+- Statistical significance: Not established
+- Snapshot date: November 28, 2026
+
+### Understanding the Two Dashboards
+
+The deployed HireFlow analytics dashboard uses records
+stored in its own SQLite database.
+
+The Flagsmith experiment dashboard includes earlier
+development testing activity as well as deployment
+testing activity recorded in the configured Flagsmith
+Development environment.
+
+Consequently, the two dashboards have different
+sample sizes and observed completion rates.
+
+The experiment demonstrates successful feature flag
+evaluation, variant assignment, exposure tracking,
+conversion event reporting and analytics calculation.
+
+Additional independent user traffic is required before
+drawing conclusions about the experiment hypothesis.
+
+---
+
+## Deployment Validation
+
+| Validation | Result |
+|---|---|
+| Render build and deployment | Passed |
+| HTTP health check | Passed |
+| Live homepage | Passed |
+| Control form rendering | Passed |
+| Short form rendering | Passed |
+| Application submission | Passed |
+| Application tracking | Passed |
+| Analytics calculation | Passed |
+| Flagsmith experiment event reporting | Passed |
+| Backend regression tests | 87 passed |
+
+---
+
+## Deployment Limitations
+
+- Render free instances may spin down during inactivity.
+- Initial requests may experience cold-start delays.
+- SQLite storage is ephemeral on the free hosting plan.
+- Application records may be lost during restarts or redeployments.
+- The in-memory rate limiter is intended for the current
+  single-worker demonstration deployment.
+- Experiment observations include controlled testing activity.
+- The current sample size is insufficient to establish
+  statistical significance.
+- Persistent database storage and additional security
+  hardening are recommended before real-world recruitment use.
+
+---
+
+<div align="center">
+
+**HireFlow - Experiment. Measure. Improve.**
+
+Developed, tested and deployed using Python, Flask and Flagsmith.
+
+</div>
